@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Paradize | Premium Luxury Hotel & Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Design Tokens & Root Variables */
+        :root {
+            --primary-gradient: linear-gradient(133deg, #09313d, #0f4c5c, #1b9aaa, #43c6db);
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --dark-blue: #0d2f3f;
+            --soft-white: #fcfcfd;
+            --card-shadow: 0 10px 30px rgba(15, 76, 92, 0.12);
+            --hover-shadow: 0 15px 35px rgba(27, 154, 170, 0.25);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --text-dark: #223843;
+            --text-muted: #5b7065;
+            --bg-pattern: radial-gradient(rgba(27, 154, 170, 0.03) 1px, transparent 0);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: #f4f7f6;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Navigation Engine Layout */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-gradient);
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            letter-spacing: 3px;
+        }
+
+        .logo a {
+            text-transform: uppercase;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .box {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .box li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .box li a:hover, .box li a.active {
+            color: #0d2f3f;
+            background: white;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+        }
+
+        /* View Switching Logic Container */
+        .app-section {
+            display: none;
+            animation: slideUpFade 0.6s ease forwards;
+            background-image: var(--bg-pattern);
+            background-size: 24px 24px;
+            padding-bottom: 40px;
+        }
+
+        .app-section.active-section {
+            display: block;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Generic Layout Structural Blocks */
+        .section-header {
+            text-align: center;
+            padding: 60px 20px 20px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* HOME SCREEN SUITE ELEMENTS */
+        .slider {
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            animation: sliderLoop 24s infinite ease-in-out;
+        }
+
+        .slide {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .slide-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .slide-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        @keyframes sliderLoop {
+            0%, 20% { transform: translateX(0); }
+            25%, 45% { transform: translateX(-25%); }
+            50%, 70% { transform: translateX(-50%); }
+            75%, 95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+
+        .action-btn {
+            background: var(--gold-gradient);
+            color: #0d2f3f !important;
+            padding: 14px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(191,149,63,0.4);
+        }
+
+        /* Expanded Services Component Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-bottom: 4px solid #1b9aaa;
+        }
+
+        .service-icon-wrap {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon-wrap i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: var(--dark-blue);
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Dynamic Reservation Engine UI */
+        .booking-panel {
+            background: white;
+            max-width: 1100px;
+            margin: -60px auto 40px auto;
+            padding: 35px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .booking-engine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .input-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-block label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-block input, .input-block select {
+            padding: 12px;
+            border: 1px solid #dcdfdc;
+            border-radius: 6px;
+            font-size: 15px;
+            color: var(--text-dark);
+            background-color: #fafbfc;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-block input:focus, .input-block select:focus {
+            border-color: #1b9aaa;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(27,154,170,0.15);
+        }
+
+        /* Room Configuration Options Layout Matrices */
+        .rooms-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .room-premium-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .room-premium-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .room-media-box {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .room-media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .room-premium-card:hover .room-media-box img {
+            transform: scale(1.08);
+        }
+
+        .room-tier-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .room-desc-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .room-desc-content h3 {
+            font-size: 1.6rem;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+        }
+
+        .room-perks-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+            border-top: 1px solid #edf1f0;
+            border-bottom: 1px solid #edf1f0;
+            padding: 15px 0;
+        }
+
+        .room-perks-row span {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .room-perks-row i {
+            color: #1b9aaa;
+        }
+
+        .room-pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .room-rate-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+        }
+
+        .room-rate-price span {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Filterable Advanced Gallery Structural Rules */
+        .gallery-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 24px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .filter-tab.active-tab, .filter-tab:hover {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .gallery-masonry-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-cell {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 280px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .gallery-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-cell:hover img {
+            transform: scale(1.12);
+        }
+
+        .gallery-overlay-tag {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: white;
+            padding: 25px 20px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-cell:hover .gallery-overlay-tag {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Premium Enriched About Page Styling */
+        .about-story-hero {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-collage-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .about-collage-matrix img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-collage-matrix img:nth-child(even) {
+            transform: translateY(20px);
+        }
+
+        .about-narrative-box h3 {
+            font-size: 2.2rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-narrative-box p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Multi-Criteria Rating & Reviews Dashboard Layout */
+        .rating-dashboard {
+            background: white;
+            max-width: 1200px;
+            margin: 60px auto;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .rating-metrics-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #edf1f0;
+            padding-bottom: 40px;
+        }
+
+        .metric-score-box {
+            text-align: center;
+            background: #fafbfc;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #edf1f0;
+        }
+
+        .metric-score-box h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .score-large {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1b9aaa;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stars-gold i {
+            color: #ffc107;
+            margin: 0 2px;
+        }
+
+        .review-cards-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .user-testimonial-card {
+            background: #fafbfc;
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 5px solid #1b9aaa;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .testimonial-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-profile img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Dual Authentication Engine Frame System */
+        .auth-master-backdrop {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(15,76,92,0.05), rgba(67,198,219,0.1));
+        }
+
+        .auth-container-card {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        .auth-side-banner {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .auth-side-banner h3 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .auth-form-space {
+            padding: 50px;
+        }
+
+        .auth-toggle-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #edf1f0;
+        }
+
+        .auth-tab-btn {
+            padding: 10px 0;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .auth-tab-btn.active-auth-tab {
+            color: #1b9aaa;
+        }
+
+        .auth-tab-btn.active-auth-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; width: 100%; height: 2px;
+            background: #1b9aaa;
+        }
+
+        .auth-sub-panel {
+            display: none;
+        }
+
+        .auth-sub-panel.active-panel {
+            display: block;
+        }
+
+        .form-input-row {
+            margin-bottom: 20px;
+        }
+
+        .form-input-row label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .form-input-row input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dcdfdc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-input-row input:focus {
+            border-color: #1b9aaa;
+            box-shadow: 0 0 0 3px rgba(27,154,170,0.12);
+        }
+
+        /* Unified Footer Component Layout */
+        footer {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 70px 40px 20px 40px;
+            margin-top: 80px;
+        }
+
+        .footer-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-block h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-block h3::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 3px;
+            background: var(--gold-gradient);
+            margin-top: 8px;
+        }
+
+        .footer-block p, .footer-block li {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .footer-block ul {
+            list-style: none;
+        }
+
+        .footer-block a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .footer-block a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-row-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-row-links a i {
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-row-links a i:hover {
+            background: var(--gold-gradient);
+            color: var(--dark-blue);
+            transform: scale(1.1);
+        }
+
+        .footer-copyright-strip {
+            text-align: center;
+            padding-top: 25px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo"><a onclick="navigateToSection('home')">The Paradize</a></div>
+        <ul class="box">
+            <li><a id="nav-home" onclick="navigateToSection('home')" class="active">Home</a></li>
+            <li><a id="nav-rooms" onclick="navigateToSection('rooms')">Rooms</a></li>
+            <li><a id="nav-gallery" onclick="navigateToSection('gallery')">Gallery</a></li>
+            <li><a id="nav-about" onclick="navigateToSection('about')">About Us</a></li>
+            <li><a id="nav-auth" onclick="navigateToSection('auth')">Join / Login</a></li>
+        </ul>
+    </div>
+
+    <div id="view-home" class="app-section active-section">
+        <div class="slider">
+            <div class="slides">
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600')">
+                    <div class="slide-content">
+                        <h1>A New Dimension of Luxury Stays</h1>
+                        <p>Immerse yourself in spectacular seaside infinity views, refined architecture, and Michelin-tier culinary journeys.</p>
+                        <button class="action-btn" onclick="navigateToSection('rooms')">Explore Suites</button>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600')">
+                    <div class="slide-content">
+                        <h1>Tropical Coastal Paradise</h1>
+                        <p>Nestled flawlessly along the pristine white sandy coastlines of premium beach bays.</p>
+                        <button class="action-btn" onclick="navigateToSection('gallery')">Take Video Tour</button>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1600')">
+                    <div class="slide-content">
+                        <h1>World Class Wellness Havens</h1>
+                        <p>Rejuvenate completely inside award-winning traditional and hydrotherapy aesthetic spas.</p>
+                        <button class="action-btn" onclick="navigateToSection('home')">Book Wellness Experience</button>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600')">
+                    <div class="slide-content">
+                        <h1>Unmatched Private Oceanside Decks</h1>
+                        <p>Indulge in carefully curated, secluded private pool domains customized to perfection.</p>
+                        <button class="action-btn" onclick="navigateToSection('rooms')">Reserve Paradise</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-panel">
+            <form class="booking-engine" onsubmit="event.preventDefault(); alert('Availability Check Initialized! Redirecting to Reservation Portal...');">
+                <div class="input-block">
+                    <label>Check In</label>
+                    <input type="date" required>
+                </div>
+                <div class="input-block">
+                    <label>Check Out</label>
+                    <input type="date" required>
+                </div>
+                <div class="input-block">
+                    <label>Room Category</label>
+                    <select>
+                        <option>Standard Comfort Studio</option>
+                        <option>Executive Ocean Vista</option>
+                        <option>Ultra Presidential Oasis</option>
+                        <option>Royal Canopy Family Suite</option>
+                        <option>Presidency Heritage Pavilion</option>
+                        <option>Seaside Infinity Villa</option>
+                    </select>
+                </div>
+                <div class="input-block">
+                    <label>Total Guests</label>
+                    <select>
+                        <option>1 Adult</option>
+                        <option>2 Adults</option>
+                        <option>3+ Adults / Family</option>
+                    </select>
+                </div>
+                <button type="submit" class="action-btn" style="width:100%; text-align:center;">Check Availability</button>
+            </form>
+        </div>
+
+        <div class="section-header">
+            <h2>Our Bespoke Hotel Offerings</h2>
+            <p>Every element of your stay is curated by certified luxury concierge teams to generate effortless comfort.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-swimming-pool"></i></div>
+                <h3>Panoramic Infinity Pools</h3>
+                <p>Temperature controlled structural infinity water basins perfectly visualised on sea views.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-utensils"></i></div>
+                <h3>Michelin Star Dining</h3>
+                <p>Four distinct dynamic restaurants serving gourmet signature dishes crafted by international guest chefs.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-spa"></i></div>
+                <h3>Ayurvedic Holistic Spa</h3>
+                <p>Experience standard botanical stress therapy and dynamic sensory recovery sessions inside elite rooms.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-glass-cheers"></i></div>
+                <h3>Bespoke Corporate Ballrooms</h3>
+                <p>High-end corporate meeting modules and premium wedding execution capabilities with dynamic tech soundscapes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-concierge-bell"></i></div>
+                <h3>24/7 Elite Butler Service</h3>
+                <p>Personalized white-glove floor hospitality managing dynamic trip itineraries instantly around the clock.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-shuttle-van"></i></div>
+                <h3>Luxury Airport Transfers</h3>
+                <p>Chauffeur-driven premium luxury vehicle fleets handling airport transit and private island excursions.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-rooms" class="app-section">
+        <div class="section-header">
+            <h2>Luxury Accommodations Matrix</h2>
+            <p>Impeccably detailed architectures combining smart-home room integration tools with opulent materials.</p>
+        </div>
+        <div class="rooms-layout-grid">
+            <div class="room-premium-card">
+                <div class="room-media-box">
+                    <span class="room-tier-badge">Popular Choice</span>
+                    <img src="https://images.unsplash.com/photo-1631049035182-249067d7618e?w=600" alt="Standard Comfort Studio">
+                </div>
+                <div class="room-desc-content">
+                    <h3>Standard Comfort Studio</h3>
+                    <p>An exquisite, ergonomically refined setting optimized for business executives or couples seeking a dynamic city retreat.</p>
+                    <div class="room-perks-row">
+                        <span><i class="fa fa-user"></i> 2 Guests</span>
+                        <span><i class="fa fa-wifi"></i> 1 Gbps Wi-Fi</span>
+                        <span><i class="fa fa-snowflake"></i> Climate Control</span>
+                    </div>
+                    <div class="room-pricing-row">
+                        <div class="room-rate-price">₹3,499 <span>/ Night</span></div>
+                        <button class="action-btn" style="padding:10px 20px; font-size:13px;" onclick="alert('Proceeding to reserve Standard Comfort Studio...')">Book Room</button>
+                    </div>
+                </div>
+            </div>
+            <div class="room-premium-card">
+                <div class="room-media-box">
+                    <span class="room-tier-badge">Ocean Facing</span>
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" alt="Executive Ocean Vista">
+                </div>
+                <div class="room-desc-content">
+                    <h3>Executive Ocean Vista</h3>
+                    <p>Features floor-to-ceiling panoramic soundproof glass configurations highlighting spectacular harbor sea sunrises.</p>
+                    <div class="room-perks-row">
+                        <span><i class="fa fa-user"></i> 3 Guests</span>
+                        <span><i class="fa fa-tv"></i> 4K Smart TV</span>
+                        <span><i class="fa fa-wine-glass"></i> Mini Bar Included</span>
+                    </div>
+                    <div class="room-pricing-row">
+                        <div class="room-rate-price">₹6,899 <span>/ Night</span></div>
+                        <button class="action-btn" style="padding:10px 20px; font-size:13px;" onclick="alert('Proceeding to reserve Executive Ocean Vista...')">Book Room</button>
+                    </div>
+                </div>
+            </div>
+            <div class="room-premium-card">
+                <div class="room-media-box">
+                    <span class="room-tier-badge">Heritage Tier</span>
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600" alt="Presidency Heritage Pavilion">
+                </div>
+                <div class="room-desc-content">
+                    <h3>Presidency Heritage Pavilion</h3>
+                    <p>Bespoke luxury blending classic old-world architecture with hand-carved rosewood frames and classic structural verandas.</p>
+                    <div class="room-perks-row">
+                        <span><i class="fa fa-user"></i> 2 Guests</span>
+                        <span><i class="fa fa-coffee"></i> Premium Espresso Kit</span>
+                        <span><i class="fa fa-archway"></i> Private Courtyard</span>
+                    </div>
+                    <div class="room-pricing-row">
+                        <div class="room-rate-price">₹9,250 <span>/ Night</span></div>
+                        <button class="action-btn" style="padding:10px 20px; font-size:13px;" onclick="alert('Proceeding to reserve Presidency Heritage Pavilion...')">Book Room</button>
+                    </div>
+                </div>
+            </div>
+            <div class="room-premium-card">
+                <div class="room-media-box">
+                    <span class="room-tier-badge">Family Friendly</span>
+                    <img src="https://images.unsplash.com/photo-1608198399988-341f712c3711?w=600" alt="Royal Canopy Family Suite">
+                </div>
+                <div class="room-desc-content">
+                    <h3>Royal Canopy Family Suite</h3>
+                    <p>Interconnected multi-room layout spaces featuring elegant structural master bedroom canopies and custom kids lounge sectors.</p>
+                    <div class="room-perks-row">
+                        <span><i class="fa fa-users"></i> 6 Guests</span>
+                        <span><i class="fa fa-utensils"></i> Kitchenette Included</span>
+                        <span><i class="fa fa-couch"></i> Double Lounge Area</span>
+                    </div>
+                    <div class="room-pricing-row">
+                        <div class="room-rate-price">₹12,499 <span>/ Night</span></div>
+                        <button class="action-btn" style="padding:10px 20px; font-size:13px;" onclick="alert('Proceeding to reserve Royal Canopy Family Suite...')">Book Room</button>
+                    </div>
+                </div>
+            </div>
+            <div class="room-premium-card">
+                <div class="room-media-box">
+                    <span class="room-tier-badge">Elite Tier</span>
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600" alt="Ultra Presidential Oasis">
+                </div>
+                <div class="room-desc-content">
+                    <h3>Ultra Presidential Oasis</h3>
+                    <p>The ultimate height of design. Complete with standalone infinity plunge pools, private gym access, and elite butler assistance.</p>
+                    <div class="room-perks-row">
+                        <span><i class="fa fa-user"></i> 4 Guests</span>
+                        <span><i class="fa fa-swimming-pool"></i> Private Pool</span>
+                        <span><i class="fa fa-hot-tub"></i> Luxury Jacuzzi</span>
+                    </div>
+                    <div class="room-pricing-row">
+                        <div class="room-rate-price">₹18,500 <span>/ Night</span></div>
+                        <button class="action-btn" style="padding:10px 20px; font-size:13px;" onclick="alert('Proceeding to reserve Ultra Presidential Oasis...')">Book Room</button>
+                    </div>
+                </div>
+            </div>
+            <div class="room-premium-card">
+                <div class="room-media-box">
+                    <span class="room-tier-badge">Ultimate Ultra Luxury</span>
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600" alt="Seaside Infinity Villa">
+                </div>
+                <div class="room-desc-content">
+                    <h3>Seaside Infinity Villa</h3>
+                    <p>Detached architectural marvel positioned directly on the sandbanks. Features private beach gates and custom structural open decks.</p>
+                    <div class="room-perks-row">
+                        <span><i class="fa fa-users"></i> 5 Guests</span>
+                        <span><i class="fa fa-umbrella-beach"></i> Direct Beach Route</span>
+                        <span><i class="fa fa-glass-cheers"></i> Private Wet Bar</span>
+                    </div>
+                    <div class="room-pricing-row">
+                        <div class="room-rate-price">₹29,000 <span>/ Night</span></div>
+                        <button class="action-btn" style="padding:10px 20px; font-size:13px;" onclick="alert('Proceeding to reserve Seaside Infinity Villa...')">Book Villa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-gallery" class="app-section">
+        <div class="section-header">
+            <h2>The Immersive Visual Gallery</h2>
+            <p>Explore high-definition snippets across our architectural features, landscaping details, and signature culinary arrangements.</p>
+        </div>
+        
+        <div class="gallery-filter-bar">
+            <button class="filter-tab active-tab" onclick="filterGallery('all', this)">Show All Images</button>
+            <button class="filter-tab" onclick="filterGallery('suites', this)">Suites & Rooms</button>
+            <button class="filter-tab" onclick="filterGallery('dining', this)">Culinary & Dining</button>
+            <button class="filter-tab" onclick="filterGallery('amenities', this)">Resort & Amenities</button>
+        </div>
+
+        <div class="gallery-masonry-view">
+            <div class="gallery-cell" data-category="amenities">
+                <img src="https://images.unsplash.com/photo-1679310289994-9033a196b136?w=600" alt="Resort Grand Lobby View">
+                <div class="gallery-overlay-tag">
+                    <h4>The Grand Luxury Lobby</h4>
+                    <p>Designed with natural Italian marble and cascading glass ambient fixtures.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="suites">
+                <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600" alt="Ocean Bed Suite">
+                <div class="gallery-overlay-tag">
+                    <h4>Ocean Front Bed Suite Bedroom</h4>
+                    <p>Plush customized king mattresses overlooking crystal tide waters.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="amenities">
+                <img src="https://images.unsplash.com/photo-1584132869994-873f9363a562?w=600" alt="Poolside Sun Deck">
+                <div class="gallery-overlay-tag">
+                    <h4>Exquisite Poolside Sun Deck</h4>
+                    <p>Bespoke loungers paired perfectly with tropical craft cocktail services.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="dining">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="Michelin Grill Room">
+                <div class="gallery-overlay-tag">
+                    <h4>The Flame Signature Grill Room</h4>
+                    <p>Open-concept live kitchen preparing aged meats and fresh catch delicacies.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="suites">
+                <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=600" alt="Penthouse Bathroom Suite">
+                <div class="gallery-overlay-tag">
+                    <h4>Penthouse Luxury Bathroom</h4>
+                    <p>Relaxation spa layout features premium monolithic quartz soaking tubs.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="dining">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Al Fresco Ocean Café">
+                <div class="gallery-overlay-tag">
+                    <h4>Azure Lounge & Café</h4>
+                    <p>Al fresco seaside space celebrating locally sourced organic breakfasts.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="suites">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600" alt="Heritage Canopy Room">
+                <div class="gallery-overlay-tag">
+                    <h4>The Heritage Suite Pavilion</h4>
+                    <p>Hand-crafted architecture invoking historical Goan aesthetics.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="dining">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600" alt="Wine Tasting Cellar">
+                <div class="gallery-overlay-tag">
+                    <h4>The Reserve Sommelier Vault</h4>
+                    <p>Curated international vintage labels paired with high-end cheese arrays.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="amenities">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600" alt="Hydrotherapy Spa Deck">
+                <div class="gallery-overlay-tag">
+                    <h4>Ayurvedic Wellness Sanctuary</h4>
+                    <p>Sensory isolation chambers amidst cascading natural stone water elements.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="suites">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Presidential Deck Lounge">
+                <div class="gallery-overlay-tag">
+                    <h4>Ultra Presidential Oasis Lounge</h4>
+                    <p>Smart automation layout blending indoors and oceanside panoramic decks.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="dining">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Fine Dining Room">
+                <div class="gallery-overlay-tag">
+                    <h4>Crest Michelin Dining Room</h4>
+                    <p>Impeccable structural aesthetics meets world-class gourmet artistry.</p>
+                </div>
+            </div>
+            <div class="gallery-cell" data-category="amenities">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Sunset Infinity Overlook">
+                <div class="gallery-overlay-tag">
+                    <h4>Infinity Sea Basin</h4>
+                    <p>Panoramic sunset decks transitioning seamlessly into the coastal horizon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-about" class="app-section">
+        <div class="about-story-hero">
+            <div class="about-collage-matrix">
+                <img src="https://images.unsplash.com/flagged/photo-1555445777-92ed5efc0741?w=400" alt="Historic Legacy Image 1">
+                <img src="https://images.unsplash.com/flagged/photo-1555445777-353c304935be?w=400" alt="Historic Legacy Image 2">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400" alt="Legacy Property Image 3">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400" alt="Legacy Property Image 4">
+            </div>
+            <div class="about-narrative-box">
+                <h3>Four Decades of Hospitality Excellence</h3>
+                <p>Originally conceptualized in the early 1980s as the "Indian Hotel," our location initially welcomed curious global nomads with rustic coastal charm, local clay tile-roofed architectures, and live evening acoustic performances.</p>
+                <p>As international luxury standards evolved, we executed substantial transformations, modernizing the structural layouts while strictly preserving our historical Goan heritage and identity. Today, as <strong>The Paradize</strong>, we stand proudly as a premier architectural landmark seamlessly integrating contemporary tech automation systems with world-class hospitality practices.</p>
+                <p>Our core mission statement centers on delivering an authentic, deeply restorative retreat experience where modern lifestyle amenities meet the timeless serenity of coastal life.</p>
+            </div>
+        </div>
+
+        <div class="rating-dashboard">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h3 style="font-size: 1.8rem; color: var(--dark-blue);">Live Verified Guest Analytics</h3>
+                <p style="color: var(--text-muted);">Aggregated performance evaluation scores collected across verified platform stays.</p>
+            </div>
+            <div class="rating-metrics-wrapper">
+                <div class="metric-score-box">
+                    <h4>Comfort & Sleep Quality</h4>
+                    <div class="score-large">4.9<span style="font-size:16px; color:#aaa;">/5</span></div>
+                    <div class="stars-gold"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                </div>
+                <div class="metric-score-box">
+                    <h4>Staff Hospitality & Service</h4>
+                    <div class="score-large">4.8<span style="font-size:16px; color:#aaa;">/5</span></div>
+                    <div class="stars-gold"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i></div>
+                </div>
+                <div class="metric-score-box">
+                    <h4>Culinary Experience</h4>
+                    <div class="score-large">4.7<span style="font-size:16px; color:#aaa;">/5</span></div>
+                    <div class="stars-gold"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                </div>
+                <div class="metric-score-box">
+                    <h4>Hygiene & Cleanliness Matrix</h4>
+                    <div class="score-large">5.0<span style="font-size:16px; color:#aaa;">/5</span></div>
+                    <div class="stars-gold"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                </div>
+            </div>
+
+            <div class="review-cards-slider">
+                <div class="user-testimonial-card">
+                    <div class="testimonial-profile">
+                        <img src="https://plus.unsplash.com/premium_photo-1671656349322-41de944d259b?w=100" alt="Rohan Malhotra Verified Stay Profile">
+                        <div>
+                            <strong>Rohan Malhotra</strong>
+                            <span style="display:block; font-size:12px; color: green;"><i class="fa fa-check-circle"></i> Verified Family Stay</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-dark); font-style: italic;">"Absolutely breath-taking seaside orientation. The custom level room care systems and dynamic butler attention here are truly unmatched across standard Indian resort networks."</p>
+                </div>
+                <div class="user-testimonial-card">
+                    <div class="testimonial-profile">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Sarah Jenkins Reviewer Profile">
+                        <div>
+                            <strong>Sarah Jenkins</strong>
+                            <span style="display:block; font-size:12px; color: green;"><i class="fa fa-check-circle"></i> International Solo Nomad</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-dark); font-style: italic;">"The high-speed fiber internet infrastructure made remote execution flawless, and the Ayurvedic wellness center provided total physical recovery after heavy business schedules."</p>
+                </div>
+                <div class="user-testimonial-card">
+                    <div class="testimonial-profile">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Dr. Arvinder Singh Profile">
+                        <div>
+                            <strong>Dr. Arvinder Singh</strong>
+                            <span style="display:block; font-size:12px; color: green;"><i class="fa fa-check-circle"></i> Corporate Retreat Organizer</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-dark); font-style: italic;">"We hosted our executive annual leadership summit in their corporate ballrooms. The dynamic soundscape setup paired with the elite beach catering team exceeded all high-end benchmarks."</p>
+                </div>
+                <div class="user-testimonial-card">
+                    <div class="testimonial-profile">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Elena Rostova Profile">
+                        <div>
+                            <strong>Elena Rostova</strong>
+                            <span style="display:block; font-size:12px; color: green;"><i class="fa fa-check-circle"></i> Verified Luxury Explorer</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-dark); font-style: italic;">"The Seaside Infinity Villa is purely magical. Waking up to private beach doors and a stock wet bar handled entirely by our dedicated butler made this an unforgettable anniversary."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-auth" class="app-section">
+        <div class="auth-master-backdrop">
+            <div class="auth-container-card">
+                <div class="auth-side-banner">
+                    <h3>The Paradize Club Rewards</h3>
+                    <p style="margin-bottom:20px;">Register a verified hospitality membership account to secure exclusive benefits:</p>
+                    <ul style="list-style: none; font-size:14px;">
+                        <li style="margin-bottom:8px;"><i class="fa fa-gift" style="color:#ffc107;"></i> 15% Flat Discount Code applied on first booking</li>
+                        <li style="margin-bottom:8px;"><i class="fa fa-clock" style="color:#ffc107;"></i> Early Complementary Check-In & Late Checkout Options</li>
+                        <li style="margin-bottom:8px;"><i class="fa fa-glass-martini-alt" style="color:#ffc107;"></i> Complimentary Welcome Lounge Drink Vouchers</li>
+                    </ul>
+                </div>
+                
+                <div class="auth-form-space">
+                    <div class="auth-toggle-header">
+                        <button id="tab-login-btn" class="auth-tab-btn active-auth-tab" onclick="toggleAuthMode('login')">Sign In</button>
+                        <button id="tab-register-btn" class="auth-tab-btn" onclick="toggleAuthMode('register')">Create Account</button>
+                    </div>
+
+                    <div id="sub-panel-login" class="auth-sub-panel active-panel">
+                        <form onsubmit="event.preventDefault(); alert('Authentication Successful! Welcome Back Member.');">
+                            <div class="form-input-row">
+                                <label>Registered Email Address</label>
+                                <input type="email" placeholder="example@domain.com" required>
+                            </div>
+                            <div class="form-input-row">
+                                <label>Password Identifier</label>
+                                <input type="password" placeholder="••••••••" required>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:13px;">
+                                <label style="display:flex; align-items:center; gap:5px; font-weight:400;"><input type="checkbox"> Remember Device</label>
+                                <a href="#" style="color:#1b9aaa; text-decoration:none;">Forgot Password?</a>
+                            </div>
+                            <button type="submit" class="action-btn" style="width:100%; border-radius:6px;">Authenticate Access</button>
+                        </form>
+                    </div>
+
+                    <div id="sub-panel-register" class="auth-sub-panel">
+                        <form onsubmit="event.preventDefault(); alert('Membership Registered Successfully! Welcome Coupon Code sent to your Email inbox.'); navigateToSection('home');">
+                            <div class="form-input-row">
+                                <label>Full Legal Name</label>
+                                <input type="text" placeholder="Johnathan Doe" required>
+                            </div>
+                            <div class="form-input-row">
+                                <label>Valid Email Address</label>
+                                <input type="email" placeholder="john.doe@domain.com" required>
+                            </div>
+                            <div class="form-input-row">
+                                <label>Contact Phone Number</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                            <div class="form-input-row">
+                                <label>Create Secure Password</label>
+                                <input type="password" placeholder="Minimum 8 characters" required>
+                            </div>
+                            <div style="margin-bottom:20px; font-size:13px;">
+                                <label style="display:flex; align-items:flex-start; gap:8px; font-weight:400;">
+                                    <input type="checkbox" required style="margin-top:3px;"> 
+                                    I completely accept all framework terms, digital data privacy conditions, and automated booking updates.
+                                </label>
+                            </div>
+                            <button type="submit" class="action-btn" style="width:100%; border-radius:6px; background: linear-gradient(135deg, #1b9aaa, #0f4c5c); color:white !important;">Register Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-wrapper">
+            <div class="footer-block">
+                <h3>The Paradize Resort</h3>
+                <p>Setting the benchmark for premium oceanside living and heritage preservation layouts across coastal India.</p>
+                <div class="social-row-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-block">
+                <h3>Quick Navigation Links</h3>
+                <ul>
+                    <li><a onclick="navigateToSection('home')">Home Hub</a></li>
+                    <li><a onclick="navigateToSection('rooms')">Accommodations Room Matrix</a></li>
+                    <li><a onclick="navigateToSection('gallery')">Media Photo Library</a></li>
+                    <li><a onclick="navigateToSection('about')">Historical Heritage Record</a></li>
+                    <li><a onclick="navigateToSection('auth')">Member Registration Hub</a></li>
+                </ul>
+            </div>
+            <div class="footer-block">
+                <h3>Contact Desk</h3>
+                <p><i class="fa fa-envelope" style="margin-right:8px; color:#43c6db;"></i> theparadize@gmail.com</p>
+                <p><i class="fa fa-phone" style="margin-right:8px; color:#43c6db;"></i> (+91) 96xxxxxxxx</p>
+                <p><i class="fa fa-map-marker-alt" style="margin-right:8px; color:#43c6db;"></i> Beachway Avenue, Goa, India</p>
+            </div>
+        </div>
+        <div class="footer-copyright-strip">
+            <p>&copy; 2026 The Paradize Luxury Hospitality Group. All Rights Reserved. Cleaned, Optimized, and Rectified Consolidated Platform Structure.</p>
+        </div>
+    </footer>
+
+    <script>
+        // SPA Section Navigation Switcher Engine
+        function navigateToSection(sectionId) {
+            const contentBlocks = document.querySelectorAll('.app-section');
+            contentBlocks.forEach(block => block.classList.remove('active-section'));
+
+            const structuralLinks = document.querySelectorAll('.box li a');
+            structuralLinks.forEach(link => link.classList.remove('active'));
+
+            const displayTarget = document.getElementById('view-' + sectionId);
+            if (displayTarget) {
+                displayTarget.classList.add('active-section');
+            }
+
+            const specificNavTab = document.getElementById('nav-' + sectionId);
+            if (specificNavTab) {
+                specificNavTab.classList.add('active');
+            }
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Masonry Category Image Filtering Architecture logic
+        function filterGallery(chosenCategory, eventSource) {
+            const tabElements = document.querySelectorAll('.filter-tab');
+            tabElements.forEach(tab => tab.classList.remove('active-tab'));
+            eventSource.classList.add('active-tab');
+
+            const imageCards = document.querySelectorAll('.gallery-cell');
+            imageCards.forEach(card => {
+                if (chosenCategory === 'all' || card.getAttribute('data-category') === chosenCategory) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Login vs Create Account Toggle Matrix Controller within Auth view
+        function toggleAuthMode(selectedMode) {
+            const loginBtn = document.getElementById('tab-login-btn');
+            const registerBtn = document.getElementById('tab-register-btn');
+            const loginPanel = document.getElementById('sub-panel-login');
+            const registerPanel = document.getElementById('sub-panel-register');
+
+            if (selectedMode === 'login') {
+                loginBtn.classList.add('active-auth-tab');
+                registerBtn.classList.remove('active-auth-tab');
+                loginPanel.classList.add('active-panel');
+                registerPanel.classList.remove('active-panel');
+            } else {
+                registerBtn.classList.add('active-auth-tab');
+                loginBtn.classList.remove('active-auth-tab');
+                registerPanel.classList.add('active-panel');
+                loginPanel.classList.remove('active-panel');
+            }
+        }
+    </script>
+</body>
+</html>
